@@ -14,7 +14,8 @@
       "Bash(timeout 20s npm run dev)",
       "Bash(npm run dev:*)",
       "Bash(npm run lint)",
-      "Bash(dir:*)"
+      "Bash(dir:*)",
+      "Bash(mkdir:*)"
     ],
     "deny": []
   }

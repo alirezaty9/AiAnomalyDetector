@@ -36,6 +36,19 @@ class AIImageService {
         threshold
       };
 
+      // Log payload size for debugging
+      const payloadSize = JSON.stringify(requestBody).length;
+      const payloadSizeMB = (payloadSize / (1024 * 1024)).toFixed(2);
+      console.log(`📦 Payload size: ${payloadSizeMB} MB (${referenceImages.length} reference images)`);
+
+      // Log individual image sizes
+      referenceImages.forEach((img, i) => {
+        const imgSize = ((img.length || 0) / 1024).toFixed(2);
+        console.log(`  - Reference ${i + 1}: ${imgSize} KB`);
+      });
+      const testImgSize = ((testImage.length || 0) / 1024).toFixed(2);
+      console.log(`  - Test image: ${testImgSize} KB`);
+
       let response;
 
       // Use Electron fetch if available (avoids CORS issues)
@@ -67,6 +80,11 @@ class AIImageService {
         } catch (e) {
           errorData = await response.text();
         }
+        console.error('❌ Backend error details:', {
+          status: response.status,
+          statusText: response.statusText,
+          error: errorData
+        });
         throw new Error(`Server error: ${response.status} - ${JSON.stringify(errorData)}`);
       }
 

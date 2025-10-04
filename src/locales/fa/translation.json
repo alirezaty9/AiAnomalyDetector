@@ -1,0 +1,119 @@
+{
+  "header": {
+    "title": "سیستم تشخیص ناهنجاری هوش مصنوعی",
+    "subtitle": "قدرت گرفته از مدل‌های پیشرفته یادگیری عمیق"
+  },
+  "connection": {
+    "connected": "API متصل است",
+    "checking": "در حال بررسی اتصال...",
+    "error": "خطای اتصال",
+    "notConnected": "متصل نیست"
+  },
+  "settings": {
+    "apiUrl": "آدرس سرور API",
+    "testConnection": "تست اتصال",
+    "sensitivity": "حساسیت",
+    "threshold": "آستانه",
+    "low": "کم",
+    "medium": "متوسط",
+    "high": "زیاد"
+  },
+  "referenceImages": {
+    "title": "تصاویر مرجع",
+    "subtitle": "حداکثر ۱۰ نمونه عادی آپلود کنید",
+    "clearAll": "پاک کردن همه",
+    "selectImages": "انتخاب تصاویر",
+    "dragDrop": "یا اینجا بکشید و رها کنید",
+    "addMore": "افزودن بیشتر"
+  },
+  "testImage": {
+    "title": "تصویر آزمایشی",
+    "subtitle": "تصویر برای تحلیل ناهنجاری",
+    "remove": "حذف",
+    "selectImage": "انتخاب تصویر"
+  },
+  "processing": {
+    "analyze": "تحلیل با هوش مصنوعی",
+    "processing": "در حال پردازش...",
+    "complete": "تحلیل کامل شد"
+  },
+  "results": {
+    "title": "نتایج تحلیل",
+    "anomalyDetected": "ناهنجاری شناسایی شد",
+    "normal": "عادی",
+    "originalImage": "تصویر اصلی",
+    "anomalyHeatmap": "نقشه حرارتی ناهنجاری",
+    "overlayResult": "نتیجه همپوشانی",
+    "clickToEnlarge": "برای بزرگنمایی کلیک کنید",
+    "processingTime": "زمان پردازش",
+    "confidence": "اطمینان",
+    "clickToClose": "برای بستن کلیک کنید یا ESC را فشار دهید"
+  },
+  "anomalyLevels": {
+    "critical": "ناهنجاری بحرانی",
+    "high": "ناهنجاری بالا",
+    "medium": "ناهنجاری متوسط",
+    "low": "ناهنجاری کم",
+    "normal": "عادی"
+  },
+  "errors": {
+    "maxImages": "حداکثر {{max}} تصویر مرجع مجاز است. فقط {{max}} تصویر اول استفاده می‌شود.",
+    "uploadReference": "خطا در آپلود تصاویر مرجع",
+    "uploadTest": "خطا در آپلود تصویر آزمایشی",
+    "invalidImage": "لطفاً یک فایل تصویری معتبر آپلود کنید",
+    "minReference": "لطفاً حداقل یک تصویر مرجع آپلود کنید",
+    "noTestImage": "لطفاً یک تصویر آزمایشی برای تحلیل آپلود کنید",
+    "notConnected": "سرور API متصل نیست. لطفاً اتصال را بررسی کنید.",
+    "processingFailed": "پردازش ناموفق بود"
+  },
+  "footer": {
+    "version": "سیستم تشخیص ناهنجاری هوش مصنوعی نسخه ۲.۰",
+    "powered": "قدرت گرفته از یادگیری عمیق",
+    "electronMode": "حالت الکترون",
+    "webMode": "حالت وب"
+  },
+  "tokenGuard": {
+    "securitySystem": "سیستم امنیتی PKCS#11",
+    "verifyingToken": "در حال تایید توکن امنیتی...",
+    "checkingLicense": "در حال بررسی اعتبار لایسنس...",
+    "reconnecting": "در حال اتصال مجدد...",
+    "pleaseWait": "لطفاً کمی صبر کنید",
+    "checkingHardware": "بررسی اتصال سخت‌افزاری...",
+    "verifyingLicense": "تایید مجوز استفاده...",
+    "connectionLost": "ارتباط قطع شده",
+    "tokenDisconnected": "توکن سخت‌افزاری قطع شده است",
+    "toContinue": "برای ادامه کار:",
+    "step1": "توکن را مجدداً به کامپیوتر وصل کنید",
+    "step2": "سیستم به صورت خودکار آن را تشخیص خواهد داد",
+    "step3": "در صورت نیاز دکمه تلاش مجدد را بزنید",
+    "statusDisconnected": "وضعیت: قطع شده",
+    "retryConnection": "تلاش مجدد برای اتصال",
+    "testDriver": "تست درایور PKCS#11",
+    "licenseError": "خطای لایسنس",
+    "systemError": "خطای سیستمی",
+    "accessDenied": "دسترسی محدود",
+    "details": "جزئیات",
+    "tokenAndLicenseRequired": "برای استفاده از این سیستم، توکن امنیتی و لایسنس باید معتبر باشد.",
+    "retry": "تلاش مجدد",
+    "retrying": "در حال تلاش مجدد...",
+    "secureAccessActive": "دسترسی امن فعال",
+    "limitedAccessActive": "دسترسی محدود فعال",
+    "pkcsSecuritySystem": "سیستم امنیتی PKCS#11",
+    "tokenValid": "توکن معتبر - لایسنس مورد نیاز",
+    "validLicense": "لایسنس معتبر",
+    "licenseRequired": "لایسنس مورد نیاز",
+    "customer": "مشتری",
+    "limitedAccess": "دسترسی محدود",
+    "hardwareConnected": "سخت‌افزار متصل",
+    "checkingHardwareStatus": "بررسی سخت‌افزار",
+    "active": "فعال",
+    "monitoring": "نظارت",
+    "revalidate": "تایید مجدد",
+    "secure": "SECURE",
+    "limited": "LIMITED",
+    "tokenVerified": "توکن تایید شد، اما لایسنس معتبر یافت نشد",
+    "activateFullFeatures": "برای فعال‌سازی قابلیت‌های کامل، لطفاً از صفحه لایسنس اقدام کنید",
+    "expiryDate": "انقضا",
+    "licenseType": "نوع"
+  }
+}

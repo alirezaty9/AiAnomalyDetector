@@ -10,87 +10,87 @@
   "homepage": "https://example.com",
   "type": "module",
   "main": "main.js",
-
-
-
-"build": {
-  "appId": "com.alireza.aianomaly",
-  "productName": "AI Anomaly Detector",
-  "executableName": "ai-anomaly-detector",
-  
-
-  "files": [
-    "dist",
-    "main.js",
-    "preload.js",
-    "package.json",
-    "assets/icons/**/*",
-    "!node_modules/.cache"
-  ],
-  "directories": {
-    "buildResources": "assets"
-  },
-  
-  "extraResources": [
-    {
-      "from": "Token/lib",
-      "to": "lib"
+  "build": {
+    "appId": "com.alireza.aianomaly",
+    "productName": "AI Anomaly Detector",
+    "executableName": "ai-anomaly-detector",
+    "files": [
+      "dist",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "assets/icons/**/*",
+      "!node_modules/.cache"
+    ],
+    "directories": {
+      "buildResources": "assets"
     },
-    {
-      "from": "./drivers/ePass3003-English-withX64-latest.exe",
-      "to": "driver-installer.exe"
-    },
-    {
-      "from": "./drivers/ePass3003-Linux-latest.tar.gz",
-      "to": "driver-installer.tar.gz"
-    }
-  ],
-  
-  "win": {
-    "target": [
+    "extraResources": [
       {
-        "target": "nsis",
-        "arch": [ "x64" ]
+        "from": "Token/lib",
+        "to": "lib"
       },
       {
-        "target": "portable", 
-        "arch": [ "x64" ]
-      }
-    ],
-    "icon": "assets/icons/icon.png",
-    "requestedExecutionLevel": "asInvoker"
-  },
-  "linux": {
-    "executableArgs": [ "--no-sandbox" ],
-    "target": [
+        "from": "./drivers/ePass3003-English-withX64-latest.exe",
+        "to": "driver-installer.exe"
+      },
       {
-        "target": "deb",
-        "arch": [ "x64" ]
+        "from": "./drivers/ePass3003-Linux-latest.tar.gz",
+        "to": "driver-installer.tar.gz"
       }
     ],
-    "icon": "assets/icons/icon.png",
-    "category": "Graphics",
-    "desktop": {
-      "Name": "AI Anomaly Detector",
-      "GenericName": "Anomaly Detection",
-      "Comment": "AI-powered image anomaly detection system",
-      "Categories": "Graphics;Photography;",
-      "Keywords": "image;comparison;similarity;photo;search;"
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icons/icon.png",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "linux": {
+      "executableArgs": [
+        "--no-sandbox"
+      ],
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icons/icon.png",
+      "category": "Graphics",
+      "desktop": {
+        "Name": "AI Anomaly Detector",
+        "GenericName": "Anomaly Detection",
+        "Comment": "AI-powered image anomaly detection system",
+        "Categories": "Graphics;Photography;",
+        "Keywords": "image;comparison;similarity;photo;search;"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Anomaly Detector",
+      "installerIcon": "assets/icons/icon.ico",
+      "uninstallerIcon": "assets/icons/icon.ico"
     }
   },
-  "nsis": {
-    "oneClick": false,
-    "perMachine": false,
-    "allowToChangeInstallationDirectory": true,
-    "deleteAppDataOnUninstall": false,
-    "createDesktopShortcut": true,
-    "createStartMenuShortcut": true,
-    "shortcutName": "AI Anomaly Detector",
-    "installerIcon": "assets/icons/icon.ico",
-    "uninstallerIcon": "assets/icons/icon.ico"
-  }
-},
-
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron . --no-sandbox\"",
     "build": "vite build",
@@ -108,8 +108,11 @@
     "axios": "^1.11.0",
     "form-data": "^4.0.4",
     "graphene-pk11": "^2.3.6",
+    "i18next": "^25.5.3",
+    "i18next-browser-languagedetector": "^8.2.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "react-i18next": "^16.0.0",
     "react-router-dom": "^7.6.3",
     "tailwindcss": "^4.1.11",
     "usb": "^2.16.0"

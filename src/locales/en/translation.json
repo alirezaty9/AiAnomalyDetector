@@ -1,0 +1,119 @@
+{
+  "header": {
+    "title": "AI Anomaly Detection System",
+    "subtitle": "Powered by Advanced Deep Learning Models"
+  },
+  "connection": {
+    "connected": "API Connected",
+    "checking": "Checking Connection...",
+    "error": "Connection Error",
+    "notConnected": "Not Connected"
+  },
+  "settings": {
+    "apiUrl": "API Server URL",
+    "testConnection": "Test Connection",
+    "sensitivity": "Sensitivity",
+    "threshold": "Threshold",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "referenceImages": {
+    "title": "Reference Images",
+    "subtitle": "Upload up to 10 normal samples",
+    "clearAll": "Clear All",
+    "selectImages": "Select Images",
+    "dragDrop": "or drag & drop here",
+    "addMore": "Add More"
+  },
+  "testImage": {
+    "title": "Test Image",
+    "subtitle": "Image to analyze for anomalies",
+    "remove": "Remove",
+    "selectImage": "Select Image"
+  },
+  "processing": {
+    "analyze": "Analyze with AI",
+    "processing": "Processing...",
+    "complete": "Analysis complete"
+  },
+  "results": {
+    "title": "Analysis Results",
+    "anomalyDetected": "ANOMALY DETECTED",
+    "normal": "NORMAL",
+    "originalImage": "Original Image",
+    "anomalyHeatmap": "Anomaly Heatmap",
+    "overlayResult": "Overlay Result",
+    "clickToEnlarge": "Click to enlarge",
+    "processingTime": "Processing Time",
+    "confidence": "Confidence",
+    "clickToClose": "Click anywhere or press ESC to close"
+  },
+  "anomalyLevels": {
+    "critical": "Critical Anomaly",
+    "high": "High Anomaly",
+    "medium": "Medium Anomaly",
+    "low": "Low Anomaly",
+    "normal": "Normal"
+  },
+  "errors": {
+    "maxImages": "Maximum {{max}} reference images allowed. Only first {{max}} will be used.",
+    "uploadReference": "Error uploading reference images",
+    "uploadTest": "Error uploading test image",
+    "invalidImage": "Please upload a valid image file",
+    "minReference": "Please upload at least one reference image",
+    "noTestImage": "Please upload a test image to analyze",
+    "notConnected": "API server is not connected. Please check the connection.",
+    "processingFailed": "Processing failed"
+  },
+  "footer": {
+    "version": "AI Anomaly Detection System v2.0",
+    "powered": "Powered by Deep Learning",
+    "electronMode": "Electron Mode",
+    "webMode": "Web Mode"
+  },
+  "tokenGuard": {
+    "securitySystem": "PKCS#11 Security System",
+    "verifyingToken": "Verifying security token...",
+    "checkingLicense": "Checking license validity...",
+    "reconnecting": "Reconnecting...",
+    "pleaseWait": "Please wait",
+    "checkingHardware": "Checking hardware connection...",
+    "verifyingLicense": "Verifying license...",
+    "connectionLost": "Connection Lost",
+    "tokenDisconnected": "Hardware token is disconnected",
+    "toContinue": "To continue:",
+    "step1": "Reconnect the token to the computer",
+    "step2": "The system will automatically detect it",
+    "step3": "Press Retry if needed",
+    "statusDisconnected": "Status: Disconnected",
+    "retryConnection": "Retry Connection",
+    "testDriver": "Test PKCS#11 Driver",
+    "licenseError": "License Error",
+    "systemError": "System Error",
+    "accessDenied": "Access Denied",
+    "details": "Details",
+    "tokenAndLicenseRequired": "To use this system, both security token and license must be valid.",
+    "retry": "Retry",
+    "retrying": "Retrying...",
+    "secureAccessActive": "Secure Access Active",
+    "limitedAccessActive": "Limited Access Active",
+    "pkcsSecuritySystem": "PKCS#11 Security System",
+    "tokenValid": "Valid Token - License Required",
+    "validLicense": "Valid License",
+    "licenseRequired": "License Required",
+    "customer": "Customer",
+    "limitedAccess": "Limited Access",
+    "hardwareConnected": "Hardware Connected",
+    "checkingHardwareStatus": "Checking Hardware",
+    "active": "Active",
+    "monitoring": "Monitoring",
+    "revalidate": "Revalidate",
+    "secure": "SECURE",
+    "limited": "LIMITED",
+    "tokenVerified": "Token verified, but no valid license found",
+    "activateFullFeatures": "To activate full features, please go to the License page",
+    "expiryDate": "Expiry",
+    "licenseType": "Type"
+  }
+}

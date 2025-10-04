@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useCallback, useRef, createContext, useContext } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // ۱. ایجاد Context برای اطلاعات لایسنس
 const LicenseContext = createContext(null);
 export const useLicense = () => useContext(LicenseContext);
 
 const TokenGuard = ({ children }) => {
+  const { t } = useTranslation();
   // ۲. تغییر state اولیه و اضافه کردن state لایسنس
   const [status, setStatus] = useState('checking_token'); // وضعیت دقیق‌تر
   const [licenseInfo, setLicenseInfo] = useState({ isValid: false, features: {}, details: null });
@@ -535,28 +537,28 @@ const TokenGuard = ({ children }) => {
               </svg>
             </div>
             <h1 className="text-xl font-bold text-white mb-2">
-              سیستم امنیتی PKCS#11
+              {t('tokenGuard.securitySystem')}
             </h1>
           </div>
 
           <div className="space-y-3">
             <p className="text-lg font-medium text-gray-300">
-              {status === 'checking_token' ? 
-                (reconnectionAttempt ? 'در حال اتصال مجدد...' : 'در حال تایید توکن امنیتی...') : 
-                'در حال بررسی اعتبار لایسنس...'
+              {status === 'checking_token' ?
+                (reconnectionAttempt ? t('tokenGuard.reconnecting') : t('tokenGuard.verifyingToken')) :
+                t('tokenGuard.checkingLicense')
               }
             </p>
-            <p className="text-gray-400 text-sm">لطفاً کمی صبر کنید</p>
+            <p className="text-gray-400 text-sm">{t('tokenGuard.pleaseWait')}</p>
 
             {!hardwareConnected && status === 'checking_token' && (
               <div className="bg-yellow-900 border border-yellow-700 rounded-lg p-3">
-                <p className="text-yellow-300 text-sm">بررسی اتصال سخت‌افزاری...</p>
+                <p className="text-yellow-300 text-sm">{t('tokenGuard.checkingHardware')}</p>
               </div>
             )}
-            
+
             {status === 'checking_license' && (
               <div className="bg-blue-900 border border-blue-700 rounded-lg p-3">
-                <p className="text-blue-300 text-sm">تایید مجوز استفاده...</p>
+                <p className="text-blue-300 text-sm">{t('tokenGuard.verifyingLicense')}</p>
               </div>
             )}
           </div>
@@ -581,32 +583,32 @@ const TokenGuard = ({ children }) => {
               </svg>
             </div>
             <h2 className="text-xl font-bold text-white mb-3">
-              ارتباط قطع شده
+              {t('tokenGuard.connectionLost')}
             </h2>
           </div>
 
           <div className="mb-8">
-            <p className="font-semibold text-lg text-orange-300">توکن سخت‌افزاری قطع شده است</p>
+            <p className="font-semibold text-lg text-orange-300">{t('tokenGuard.tokenDisconnected')}</p>
 
             <div className="bg-gray-700 border border-gray-600 rounded-lg p-4 text-gray-300 mt-4">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-6 h-6 bg-orange-700 rounded-full flex items-center justify-center">
                   <span className="text-white text-xs font-bold">!</span>
                 </div>
-                <strong className="text-orange-300">برای ادامه کار:</strong>
+                <strong className="text-orange-300">{t('tokenGuard.toContinue')}</strong>
               </div>
               <div className="space-y-2 text-sm text-right">
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">1</span>
-                  <span>توکن را مجدداً به کامپیوتر وصل کنید</span>
+                  <span>{t('tokenGuard.step1')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-bold">2</span>
-                  <span>سیستم به صورت خودکار آن را تشخیص خواهد داد</span>
+                  <span>{t('tokenGuard.step2')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span>
-                  <span>در صورت نیاز دکمه تلاش مجدد را بزنید</span>
+                  <span>{t('tokenGuard.step3')}</span>
                 </div>
               </div>
             </div>
@@ -617,7 +619,7 @@ const TokenGuard = ({ children }) => {
               <div className="p-4 bg-yellow-900 border border-yellow-700 rounded-lg">
                 <div className="flex items-center justify-center gap-3 text-yellow-300">
                   <div className="w-6 h-6 border-2 border-yellow-600 border-t-transparent rounded-full animate-spin"></div>
-                  <span className="font-semibold">در حال اتصال مجدد...</span>
+                  <span className="font-semibold">{t('tokenGuard.reconnecting')}</span>
                 </div>
               </div>
             ) : (
@@ -625,7 +627,7 @@ const TokenGuard = ({ children }) => {
                 onClick={() => runChecks(true, true)}
                 className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-semibold shadow-lg"
               >
-                تلاش مجدد برای اتصال
+                {t('tokenGuard.retryConnection')}
               </button>
             )}
 
@@ -633,14 +635,14 @@ const TokenGuard = ({ children }) => {
               onClick={testDriver}
               className="w-full bg-gray-600 text-white py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors font-medium"
             >
-              تست درایور PKCS#11
+              {t('tokenGuard.testDriver')}
             </button>
           </div>
 
           <div className="mt-6 p-4 bg-gray-700 rounded-lg border border-gray-600">
             <div className="flex items-center justify-center gap-3">
               <div className="w-3 h-3 bg-orange-600 rounded-full"></div>
-              <span className="text-gray-300 font-medium">وضعیت: قطع شده</span>
+              <span className="text-gray-300 font-medium">{t('tokenGuard.statusDisconnected')}</span>
             </div>
           </div>
         </div>
@@ -663,18 +665,18 @@ const TokenGuard = ({ children }) => {
 
           <div className="mb-8">
             <h2 className="text-xl font-bold text-white mb-3">
-              {status === 'license_denied' ? 'خطای لایسنس' : 
-               status === 'error' ? 'خطای سیستمی' : 'دسترسی محدود'}
+              {status === 'license_denied' ? t('tokenGuard.licenseError') :
+               status === 'error' ? t('tokenGuard.systemError') : t('tokenGuard.accessDenied')}
             </h2>
 
             <div className="text-gray-300 leading-relaxed space-y-2">
               {error ? (
                 <div className="bg-red-950 border border-red-700 rounded-lg p-3 text-red-200 text-sm">
-                  <strong>جزئیات:</strong><br />
+                  <strong>{t('tokenGuard.details')}:</strong><br />
                   {error}
                 </div>
               ) : (
-                <p>برای استفاده از این سیستم، توکن امنیتی و لایسنس باید معتبر باشد.</p>
+                <p>{t('tokenGuard.tokenAndLicenseRequired')}</p>
               )}
             </div>
           </div>
@@ -688,10 +690,10 @@ const TokenGuard = ({ children }) => {
               {isRetrying ? (
                 <span className="flex items-center justify-center gap-2">
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  در حال تلاش مجدد...
+                  {t('tokenGuard.retrying')}
                 </span>
               ) : (
-                <span>تلاش مجدد</span>
+                <span>{t('tokenGuard.retry')}</span>
               )}
             </button>
 
@@ -699,7 +701,7 @@ const TokenGuard = ({ children }) => {
               onClick={testDriver}
               className="w-full bg-gray-600 text-white py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors font-medium"
             >
-              تست درایور PKCS#11
+              {t('tokenGuard.testDriver')}
             </button>
           </div>
         </div>
@@ -736,10 +738,10 @@ const TokenGuard = ({ children }) => {
 
               <div className="flex flex-col">
                 <span className="text-white font-bold text-base">
-                  {licenseInfo.isValid ? 'دسترسی امن فعال' : 'دسترسی محدود فعال'}
+                  {licenseInfo.isValid ? t('tokenGuard.secureAccessActive') : t('tokenGuard.limitedAccessActive')}
                 </span>
                 <span className="text-gray-300 text-xs">
-                  {licenseInfo.isValid ? 'سیستم امنیتی PKCS#11' : 'توکن معتبر - لایسنس مورد نیاز'}
+                  {licenseInfo.isValid ? t('tokenGuard.pkcsSecuritySystem') : t('tokenGuard.tokenValid')}
                 </span>
               </div>
             </div>
@@ -758,12 +760,12 @@ const TokenGuard = ({ children }) => {
                   <span className={`text-xs font-medium ${
                     licenseInfo.isValid ? 'text-green-300' : 'text-yellow-300'
                   }`}>
-                    {licenseInfo.isValid ? 'لایسنس معتبر' : 'لایسنس مورد نیاز'}
+                    {licenseInfo.isValid ? t('tokenGuard.validLicense') : t('tokenGuard.licenseRequired')}
                   </span>
                   <span className="text-xs text-gray-300">
-                    {licenseInfo.isValid 
-                      ? (licenseInfo.details?.customerName || 'مشتری')
-                      : 'دسترسی محدود'
+                    {licenseInfo.isValid
+                      ? (licenseInfo.details?.customerName || t('tokenGuard.customer'))
+                      : t('tokenGuard.limitedAccess')
                     }
                   </span>
                 </div>
@@ -773,10 +775,10 @@ const TokenGuard = ({ children }) => {
                 <div className={`w-2 h-2 rounded-full ${hardwareConnected ? 'bg-green-500' : 'bg-yellow-500'}`}></div>
                 <div className="flex flex-col">
                   <span className={`text-xs font-medium ${hardwareConnected ? 'text-green-400' : 'text-yellow-400'}`}>
-                    {hardwareConnected ? 'سخت‌افزار متصل' : 'بررسی سخت‌افزار'}
+                    {hardwareConnected ? t('tokenGuard.hardwareConnected') : t('tokenGuard.checkingHardwareStatus')}
                   </span>
                   <span className="text-xs text-gray-400">
-                    {hardwareConnected ? 'فعال' : 'نظارت'}
+                    {hardwareConnected ? t('tokenGuard.active') : t('tokenGuard.monitoring')}
                   </span>
                 </div>
               </div>
@@ -784,7 +786,7 @@ const TokenGuard = ({ children }) => {
               <button
                 onClick={() => runChecks(false)}
                 className="bg-gray-700 text-gray-300 hover:text-white p-2 rounded-lg hover:bg-gray-600 transition-colors"
-                title="تایید مجدد"
+                title={t('tokenGuard.revalidate')}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -799,7 +801,7 @@ const TokenGuard = ({ children }) => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
                   <span className="font-bold text-xs">
-                    {licenseInfo.isValid ? 'SECURE' : 'LIMITED'}
+                    {licenseInfo.isValid ? t('tokenGuard.secure') : t('tokenGuard.limited')}
                   </span>
                 </div>
               </div>
@@ -814,21 +816,21 @@ const TokenGuard = ({ children }) => {
               <div className="text-center text-sm text-white font-medium max-w-7xl mx-auto">
                 <div className="flex items-center justify-center gap-6">
                   <span className="flex items-center gap-2">
-                    🛡️ لایسنس معتبر
+                    🛡️ {t('tokenGuard.validLicense')}
                   </span>
                   {licenseInfo.details.customerName && (
                     <span className="flex items-center gap-2">
-                      👤 مشتری: {licenseInfo.details.customerName}
+                      👤 {t('tokenGuard.customer')}: {licenseInfo.details.customerName}
                     </span>
                   )}
                   {licenseInfo.details.expiryDate && (
                     <span className="flex items-center gap-2">
-                      📅 انقضا: {licenseInfo.details.expiryDate}
+                      📅 {t('tokenGuard.expiryDate')}: {licenseInfo.details.expiryDate}
                     </span>
                   )}
                   {licenseInfo.details.type && (
                     <span className="flex items-center gap-2">
-                      📋 نوع: {licenseInfo.details.type}
+                      📋 {t('tokenGuard.licenseType')}: {licenseInfo.details.type}
                     </span>
                   )}
                 </div>
@@ -840,10 +842,10 @@ const TokenGuard = ({ children }) => {
             <div className="text-center text-sm text-white font-medium max-w-7xl mx-auto">
               <div className="flex items-center justify-center gap-4">
                 <span className="flex items-center gap-2">
-                  ⚠️ توکن تایید شد، اما لایسنس معتبر یافت نشد
+                  ⚠️ {t('tokenGuard.tokenVerified')}
                 </span>
                 <span className="flex items-center gap-2">
-                  📋 برای فعال‌سازی قابلیت‌های کامل، لطفاً از صفحه "لایسنس" اقدام کنید
+                  📋 {t('tokenGuard.activateFullFeatures')}
                 </span>
               </div>
             </div>
